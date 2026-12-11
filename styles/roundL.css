@@ -1,0 +1,19 @@
+.ow-head-btns { display: flex; gap: 8px; align-items: center; }
+.btn-reset { border-color: rgba(255, 82, 82, 0.55) !important; color: #ff8a80 !important; }
+.btn-reset:hover { background: rgba(255, 82, 82, 0.12) !important; }
+
+.btn-blackout.is-ready { border-color: #c9a227; color: #f1d27a; }
+.btn-blackout.is-active { background: #2a2410; border-color: #f1d27a; color: #fff3c4; }
+.civ-card.is-unpayable .btn-payoff,
+.is-unpayable .btn-payoff { background: #3a1416; border-color: #a33; color: #f3b0b0; cursor: not-allowed; opacity: 1; }
+.oversight-mail {
+  background: #f3efe4; color: #1d1d1d; border: 1px solid #b9b19a; border-left: 4px solid #6b5a2e;
+  padding: 10px 12px; margin: 0 0 8px; font-size: 12px; line-height: 1.4; max-width: 360px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.45); pointer-events: auto;
+}
+.oversight-mail .om-head { font-size: 10px; letter-spacing: .12em; color: #6b5a2e; margin-bottom: 4px; }
+.oversight-mail .om-meta { white-space: pre-line; font-size: 10.5px; color: #333; border-bottom: 1px solid #cfc7b0; padding-bottom: 6px; margin-bottom: 6px; }
+.oversight-mail .om-body p { margin: 0 0 6px; }
+.oversight-mail .om-close { background: #6b5a2e; color: #fff; border: 0; padding: 3px 10px; font-size: 11px; }
+.ow-head-btns { margin-right: 290px; }
+.is-unpayable .civ-payoff-status { color: #ff7a7a; font-weight: 700; }

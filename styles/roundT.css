@@ -1,0 +1,253 @@
+.tip-card {
+  position: fixed;
+  left: 8px;
+  top: 8px;
+  z-index: 45;
+  width: min(340px, calc(100vw - 16px));
+  max-height: calc(100vh - 16px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 7px 10px 8px;
+  background: rgba(4, 10, 12, 0.95);
+  border: 1px solid var(--ph);
+  border-left-width: 3px;
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.22);
+  color: var(--ink-bright);
+  font-family: var(--mono);
+  pointer-events: auto;
+}
+.tip-card[hidden] { display: none !important; }
+.tip-card.is-in { animation: tipIn 0.22s ease-out; }
+@keyframes tipIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.tip-card:focus-visible { outline: 1px solid var(--accent-cyan); outline-offset: 2px; }
+.tip-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+.tip-tag { padding: 0 5px; color: #0B0F12; background: var(--ph); font-weight: 700; }
+.tip-title { color: var(--ph); font-weight: 700; overflow-wrap: anywhere; }
+.tip-text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-bright);
+  overflow-wrap: break-word;
+}
+.tip-card > * { flex-shrink: 0; }
+.tip-card > .tip-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.tip-card > .tip-more { position: relative; height: 0; overflow: visible; pointer-events: none; }
+.tip-more[hidden] { display: none !important; }
+.tip-more-cue {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding-right: 2px;
+  background: linear-gradient(rgba(4, 10, 12, 0), rgba(4, 10, 12, 0.95) 70%);
+  pointer-events: none;
+}
+.tip-more-label {
+  pointer-events: auto;
+  cursor: pointer;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  color: var(--ph);
+  padding: 0 2px;
+}
+.tip-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+.tip-actions .btn { font-size: 10px; padding: 4px 8px; letter-spacing: 0.08em; white-space: nowrap; }
+.tip-actions .btn::before { content: '[ '; opacity: 0.6; }
+.tip-actions .btn::after { content: ' ]'; opacity: 0.6; }
+.tip-actions .tip-ok { border-color: var(--ph); color: var(--ph); }
+.tip-actions .tip-off { color: var(--ink-muted); }
+.tip-actions .tip-off:hover { color: var(--ink-bright); }
+
+/* Highlight ring on the control the tip explains (drawn only while that control is visible). */
+.tip-ring {
+  position: fixed;
+  z-index: 44;
+  pointer-events: none;
+  border: 2px solid var(--amber);
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.22), 0 0 14px rgba(251, 191, 36, 0.5);
+  animation: tipRing 1.4s ease-in-out infinite;
+}
+.tip-ring[hidden] { display: none !important; }
+@keyframes tipRing { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) {
+  .tip-card.is-in, .tip-ring { animation: none; }
+}
+
+/* Phones (390x844 portrait, 844x390 landscape): tighter text, touch-sized buttons. */
+@media (max-width: 599px), (min-width: 600px) and (max-height: 450px) {
+  .tip-card { padding: 6px 8px 7px; }
+  .tip-text { font-size: 11px; line-height: 1.35; margin-bottom: 0; }
+  .tip-actions { margin-top: 6px; }
+  .tip-actions .btn { font-size: 9.5px; padding: 5px 8px; min-height: 30px; }
+}
+
+.tip-shield {
+  position: fixed;
+  inset: 0;
+  z-index: 43;
+  background: transparent;
+  pointer-events: auto;
+  touch-action: none;
+}
+.tip-shield[hidden] { display: none !important; }
+.tip-paused {
+  margin: 0 0 3px;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--ink-muted);
+}
+.tip-paused[hidden] { display: none !important; }
+@media (max-width: 599px), (min-width: 600px) and (max-height: 450px) {
+  .tip-paused { font-size: 8.5px; margin-bottom: 2px; }
+}
+
+.ops-shell.is-theater #tipsModeBtn { display: none !important; }
+
+@media (max-width: 599px), (max-height: 560px), (pointer: coarse) {
+  .overworld .ow-head-btns { flex-wrap: wrap; justify-content: flex-end; gap: 6px; min-width: 0; max-width: 100%; }
+  .overworld .ow-head-btns .btn { white-space: nowrap; min-height: 36px; }
+}
+@media (max-width: 599px), (max-height: 560px) {
+  .overworld .ow-head-btns .btn { font-size: 9.5px; padding: 3px 8px; letter-spacing: 0.06em; }
+}
+/* Short landscape (844x390): keep one header row — the title column takes what the buttons leave
+   (wrapping its own text) instead of pushing the buttons into a second row. The roundL 290px right
+   margin (clear of the fixed toggles) stays. */
+@media (min-width: 600px) and (max-height: 560px) {
+  .overworld .ow-head { align-items: center; }
+  .overworld .ow-head > div:first-child { flex: 1 1 0; min-width: 120px; }
+  .overworld .ow-head-btns { flex: 0 1 auto; }
+}
+
+/* Portrait phones: the toggle row may wrap to two lines; the score block follows its measured bottom
+   (hud.js --mute-bottom) instead of the fixed 32px, so the two never overlap. */
+@media (max-width: 599px) {
+  .hud-hero { top: max(32px, calc(var(--mute-bottom, 26px) + 6px)); }
+}
+
+.supply-readout[hidden] { display: none !important; }
+
+/* Both phone layouts: a pinned post (hud.js .is-pinned = open PAY OFF decision) is ONE compact row
+   (<= ~46 px): one ellipsized line of the post text over the status / viral countdown (max two small
+   lines), the PAY OFF button (label + price untouched, >= 28 px tall) on the right spanning both. The
+   badge, handle, quote, thread and reach are hidden. Non-pinned cards (incl. the newest) are unchanged. */
+@media (max-width: 599px), (min-width: 600px) and (max-height: 450px) {
+  #toastFeed .toast.is-pinned:not(.is-out),
+  #toastFeed .toast.is-pinned.is-over:not(.is-out),
+  #toastFeed .toast.is-in.is-pinned.is-over:not(.is-out) { margin: 0 0 4px; }
+  #toastFeed .toast.is-pinned .civ-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "txt btn" "st btn";
+    align-items: center;
+    column-gap: 6px;
+    row-gap: 1px;
+    padding: 3px 6px;
+  }
+  #toastFeed .toast.is-pinned .civ-card > :not(.civ-body):not(.civ-foot) { display: none !important; }
+  #toastFeed .toast.is-pinned .civ-card > .civ-body {
+    grid-area: txt;
+    min-width: 0;
+    margin: 0;
+    font-size: 10.5px;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #toastFeed .toast.is-pinned .civ-card > .civ-foot,
+  #toastFeed .toast.is-pinned .civ-card .civ-payoff { display: contents; }
+  #toastFeed .toast.is-pinned .civ-card .civ-foot > :not(.civ-payoff) { display: none; }
+  #toastFeed .toast.is-pinned .civ-card .btn-payoff {
+    grid-area: btn;
+    align-self: center;
+    min-height: 28px;
+    padding: 4px 7px;
+    white-space: nowrap;
+  }
+  #toastFeed .toast.is-pinned .civ-card .civ-payoff-status {
+    grid-area: st;
+    min-width: 0;
+    font-size: 9px;
+    line-height: 1.2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+}
+
+/* Portrait (390x844): pinned rows already lead the strip (roundN.css T3b order) and two compact rows fit
+   the measured band. With pins the 34vh cap is relaxed a little; the strip stays between the objective
+   card (--top-band) and the deck (--deck-top), so the newest card under the pins may clip / scroll. */
+@media (max-width: 599px) {
+  .ops-shell:not(.is-feed-open) #toastFeed.toast-feed.has-pinned {
+    max-height: max(0px, min(
+      calc(var(--deck-top, 55vh) - max(var(--right-bottom, 0px), var(--tele-bottom, 0px)) - 12px),
+      max(96px, min(48vh, calc(var(--deck-top, 55vh) - var(--top-band, 30vh) - 12px)))
+    ));
+  }
+}
+
+@media (min-width: 600px) and (max-height: 450px) {
+  .ops-shell:not(.is-feed-open) #toastFeed.toast-feed.has-pinned {
+    position: fixed;
+    top: calc(var(--right-bottom, 118px) + 4px);
+    right: 14px;
+    bottom: auto;
+    left: auto;
+    width: 240px;
+    max-height: min(96px, max(0px, calc(var(--deck-top, 195px) - var(--right-bottom, 118px) - 12px)));
+    flex: none;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    pointer-events: auto;
+    z-index: 22;
+  }
+  .ops-shell:not(.is-feed-open) #toastFeed.toast-feed.has-pinned .toast.is-pinned {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 599px) and (max-height: 700px) {
+  .ops-shell:not(.is-feed-open) #toastFeed.toast-feed {
+    top: calc(max(var(--right-bottom, 0px), var(--tele-bottom, 0px)) + 6px);
+    bottom: auto;
+    max-height: max(48px, min(58px, calc(var(--deck-top, 55vh) - max(var(--right-bottom, 0px), var(--tele-bottom, 0px)) + 2px)));
+  }
+  .ops-shell:not(.is-feed-open) #toastFeed.toast-feed.has-pinned {
+    max-height: 96px;
+  }
+  /* Open CIVNET drawer (player tapped CIVNET): same top anchor, taller (it is a deliberate, dismissible
+     overlay), so it never collapses to 0 either. Pinned PAY OFF rows lead it as in the strip. */
+  .ops-shell.is-feed-open #toastFeed.toast-feed {
+    top: calc(max(var(--right-bottom, 0px), var(--tele-bottom, 0px)) + 6px);
+    bottom: auto;
+    max-height: min(240px, calc(100vh - max(var(--right-bottom, 0px), var(--tele-bottom, 0px)) - 12px));
+  }
+}

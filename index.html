@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Night Shift — EO/IR Satellite Command &amp; FLIR Pod</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="styles/hud.css?v=roundU6">
+  <link rel="stylesheet" href="styles/roundD.css?v=roundU6">
+  <link rel="stylesheet" href="styles/roundK.css?v=roundU6">
+  <link rel="stylesheet" href="styles/roundK2.css?v=roundU6">
+  <link rel="stylesheet" href="styles/roundL.css?v=roundU6">
+  <link rel="stylesheet" href="styles/roundM.css?v=roundU6">
+  <link rel="stylesheet" href="styles/roundN.css?v=roundU6">
+  <link rel="stylesheet" href="styles/roundT.css?v=roundU6">
+  <link rel="stylesheet" href="styles/roundU.css?v=roundU6">
+  <script type="importmap">
+    {
+     "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "./src/airspace.js": "./src/airspace.js?v=roundU6",
+      "./src/airspaceMap.js": "./src/airspaceMap.js?v=roundU6",
+      "./src/alerts.js": "./src/alerts.js?v=roundU6",
+      "./src/arsenal.js": "./src/arsenal.js?v=roundU6",
+      "./src/arsenalFx.js": "./src/arsenalFx.js?v=roundU6",
+      "./src/arsenalMap.js": "./src/arsenalMap.js?v=roundU6",
+      "./src/assets.js": "./src/assets.js?v=roundU6",
+      "./src/audio.js": "./src/audio.js?v=roundU6",
+      "./src/campaign.js": "./src/campaign.js?v=roundU6",
+      "./src/cases.js": "./src/cases.js?v=roundU6",
+      "./src/commandAssets.js": "./src/commandAssets.js?v=roundU6",
+      "./src/config.js": "./src/config.js?v=roundU6",
+      "./src/desertScenery.js": "./src/desertScenery.js?v=roundU6",
+      "./src/events.js": "./src/events.js?v=roundU6",
+      "./src/exposure.js": "./src/exposure.js?v=roundU6",
+      "./src/feed.js": "./src/feed.js?v=roundU6",
+      "./src/feedContent.js": "./src/feedContent.js?v=roundU6",
+      "./src/helo.js": "./src/helo.js?v=roundU6",
+      "./src/highlightShot.js": "./src/highlightShot.js?v=roundU6",
+      "./src/hud.js": "./src/hud.js?v=roundU6",
+      "./src/intel.js": "./src/intel.js?v=roundU6",
+      "./src/keybinds.js": "./src/keybinds.js?v=roundU6",
+      "./src/logistics.js": "./src/logistics.js?v=roundU6",
+      "./src/logisticsFx.js": "./src/logisticsFx.js?v=roundU6",
+      "./src/logisticsMap.js": "./src/logisticsMap.js?v=roundU6",
+      "./src/main.js": "./src/main.js?v=roundU6",
+      "./src/mapBounds.js": "./src/mapBounds.js?v=roundU6",
+      "./src/maps/alabama.js": "./src/maps/alabama.js?v=roundU6",
+      "./src/maps/colorado.js": "./src/maps/colorado.js?v=roundU6",
+      "./src/maps/dc.js": "./src/maps/dc.js?v=roundU6",
+      "./src/maps/florida.js": "./src/maps/florida.js?v=roundU6",
+      "./src/maps/indiana.js": "./src/maps/indiana.js?v=roundU6",
+      "./src/maps/michigan.js": "./src/maps/michigan.js?v=roundU6",
+      "./src/maps/nevada.js": "./src/maps/nevada.js?v=roundU6",
+      "./src/maps/newmexico.js": "./src/maps/newmexico.js?v=roundU6",
+      "./src/maps/northcarolina.js": "./src/maps/northcarolina.js?v=roundU6",
+      "./src/maps/ohio.js": "./src/maps/ohio.js?v=roundU6",
+      "./src/maps/oklahoma.js": "./src/maps/oklahoma.js?v=roundU6",
+      "./src/maps/runtime.js": "./src/maps/runtime.js?v=roundU6",
+      "./src/maps/tennessee.js": "./src/maps/tennessee.js?v=roundU6",
+      "./src/missions.js": "./src/missions.js?v=roundU6",
+      "./src/montage.js": "./src/montage.js?v=roundU6",
+      "./src/overworld.js": "./src/overworld.js?v=roundU6",
+      "./src/pauseMenu.js": "./src/pauseMenu.js?v=roundU6",
+      "./src/renderFlir.js": "./src/renderFlir.js?v=roundU6",
+      "./src/renderMap.js": "./src/renderMap.js?v=roundU6",
+      "./src/rng.js": "./src/rng.js?v=roundU6",
+      "./src/roadSmooth.js": "./src/roadSmooth.js?v=roundU6",
+      "./src/scan.js": "./src/scan.js?v=roundU6",
+      "./src/shiftClock.js": "./src/shiftClock.js?v=roundU6",
+      "./src/state.js": "./src/state.js?v=roundU6",
+      "./src/tech.js": "./src/tech.js?v=roundU6",
+      "./src/techScreen.js": "./src/techScreen.js?v=roundU6",
+      "./src/terrain.js": "./src/terrain.js?v=roundU6",
+      "./src/tips.js": "./src/tips.js?v=roundU6",
+      "./src/townPlan.js": "./src/townPlan.js?v=roundU6",
+      "./src/uaps.js": "./src/uaps.js?v=roundU6",
+      "./src/ufoMap.js": "./src/ufoMap.js?v=roundU6",
+      "./src/ufoMeshes.js": "./src/ufoMeshes.js?v=roundU6",
+      "./src/ufoRoles.js": "./src/ufoRoles.js?v=roundU6",
+      "./src/uiPause.js": "./src/uiPause.js?v=roundU6",
+      "./src/world3d.js": "./src/world3d.js?v=roundU6"
+     }
+    }
+  </script>
+  <script type="module" src="src/main.js?v=roundU6"></script>
+</head>
+<body class="is-preshift">
+  <div class="ops-shell" aria-label="The Night Shift Tactical Command">
+    <header class="topbar">
+      <div class="title-group">
+        <h1>The Night Shift</h1>
+        <span class="subtitle" id="modeSubtitle">PRE-SHIFT PLANNING</span>
+      </div>
+      <div class="telemetry">
+        <div class="pill pill-clock">
+          <span class="dot" id="shiftDot"></span>
+          <span class="mono" id="clockReadout">21:00 Z</span>
+          <span class="clock-warp-tag mono" id="clockWarpTag" hidden>MISSING TIME</span>
+        </div>
+        <div class="pill pill-heat" title="Public exposure heat — 100% ends the shift">
+          <span class="pill-label">HEAT</span>
+          <span class="heat-bar"><span class="heat-fill" id="heatFill" data-level="low"></span></span>
+          <span class="mono" id="heatReadout">0%</span>
+        </div>
+        <div class="pill pill-batt" id="battPill" hidden title="Global Hawk onboard recorder: every photo and video fills it. At 100% the bird flies to the DUMB to offload (about 20s).">
+          <span class="pill-label">DATA</span>
+          <span class="heat-bar"><span class="hull-fill" id="battFill" data-level="low" style="width:100%"></span></span>
+          <span class="mono batt-readout" id="battReadout">0%</span>
+        </div>
+        <div class="pill pill-hull" title="Global Hawk hull integrity — crimson contacts damage it; 0% loses the aircraft">
+          <span class="pill-label">HULL</span>
+          <span class="heat-bar"><span class="hull-fill" id="hullFill" data-level="low" style="width:100%"></span></span>
+          <span class="mono" id="hullReadout">100%</span>
+        </div>
+        <div class="pill">
+          <span class="pill-label">CONTACTS</span>
+          <span class="mono" id="contactReadout">0 TRK</span>
+        </div>
+        <div class="pill pill-lure" title="P3 lure energy — drains while holding a landed craft" style="display:none">
+          <span class="pill-label">P3</span>
+          <span class="heat-bar"><span class="heat-fill" id="lureEnergyFill" data-level="low" style="width:100%"></span></span>
+          <span class="mono" id="lureEnergyReadout">100%</span>
+        </div>
+        <div class="pill" title="Civilian social intercepts this shift">
+          <span class="pill-label">PKT</span>
+          <span class="mono" id="postReadout">0</span>
+        </div>
+        <button type="button" class="btn civnet-toggle" id="civnetToggleBtn" aria-controls="toastFeed" aria-expanded="false" title="Expand / collapse the CIVNET feed">CIVNET</button>
+      </div>
+      <section class="mission-hud" id="missionHud" hidden aria-label="Night objectives">
+        <div class="mh-head mono"><span class="mh-title" id="missionHudTitle"></span><span class="mh-warp" id="missionHudWarp" hidden>MISSING TIME</span></div>
+        <ul class="mobj-list" id="missionHudList"></ul>
+      </section>
+      <div class="hint-stack mono" id="hintStack" hidden aria-live="polite">
+        <div class="hint-line hint-sightline" id="sightlineHint" hidden></div>
+        <div class="hint-line hint-tool" id="toolHint" hidden></div>
+        <div class="hint-line hint-budget" id="budgetHint" hidden>OVER BUDGET — the night is projected to end in the red</div>
+      </div>
+    </header>
+
+    <div class="hud-hero">
+      <div class="score-line"><span class="mono" id="scoreReadout">0</span><span class="score-unit mono">FUNDS</span></div>
+      <div class="bank-line mono" id="bankReadout">CAMPAIGN BANK $0</div>
+      <div class="hero-sub">
+        <span class="mono" id="chainReadout" hidden></span>
+        <span class="mono" id="caseReadout">CASE FILES 0</span>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <div class="hud-tr">
+        <div class="mute-row">
+          <button type="button" class="btn" id="musicToggleBtn" aria-pressed="true">Music On</button>
+          <button type="button" class="btn is-armed" id="audioToggleBtn" aria-pressed="true">Audio On</button>
+          <button type="button" class="btn" id="alertModeBtn" title="CIVNET alert pop-ups">Alerts On</button>
+          <button type="button" class="btn is-armed" id="tipsModeBtn" aria-pressed="true" title="One-time tips about your tools (Theater: Show Tips Again re-shows them)">Tips On</button>
+        </div>
+        <div class="gallery">
+          <div class="thumbs" id="captureGallery" aria-label="Captured EO/IR frames"></div>
+          <span class="mono" id="captureCountLabel">0 / 8</span>
+        </div>
+        <div class="banner mono" id="alertBanner" role="status" aria-live="polite"></div>
+      </div>
+      <div class="toast-feed" id="toastFeed" aria-live="polite" aria-label="CIVNET notifications"></div>
+    </div>
+
+    <div class="ops-body">
+      <div class="theater">
+        <div class="viewport" id="viewport-zone">
+          <canvas id="simCanvas" tabindex="0" aria-label="Tactical 3D command map and EO/IR FLIR targeting pod"></canvas>
+          <canvas id="hudOverlay" class="overlay" aria-hidden="true"></canvas>
+          <div class="scanlines" aria-hidden="true"></div>
+          <div class="drone-warning" id="droneWarning" hidden role="alert"><span class="dw-tag mono">ERR 0x7F · PROXIMITY</span><b>WARNING</b><span class="dw-text">OBJECT APPROACHING DRONE</span><span class="dw-dist mono" id="droneWarnDist"></span></div>
+
+          <div class="debrief briefing" id="briefingModal" role="dialog" aria-modal="true" aria-labelledby="briefTitle">
+            <div class="brief-head">
+              <div class="brief-card-tag mono" id="briefCardTag" hidden></div>
+              <h2 id="briefTitle">NIGHT 1</h2>
+              <p id="briefKicker"></p>
+            </div>
+            <div class="brief-scroll" id="briefScroll" tabindex="0" aria-label="Briefing text — use arrow keys, Page Up/Down, Home/End or Space to scroll">
+              <div class="brief-card brief-card-op" id="briefOpCard">
+                <div id="briefBody"></div>
+                <div class="stat"><span class="stat-label">Assets</span><span id="briefAssets"></span></div>
+                <div class="stat"><span class="stat-label">Threat</span><span id="briefThreat"></span></div>
+                <div class="stat"><span class="stat-label">Air Base</span><span id="briefBase"></span></div>
+              </div>
+              <div class="brief-card brief-card-mission brief-mission" id="briefMission" hidden>
+                <div class="brief-page" data-brief-page="0">
+                  <p class="bm-text" id="briefMissionText"></p>
+                </div>
+                <div class="brief-page" data-brief-page="1" hidden>
+                  <div class="bm-label mono">OBJECTIVES</div>
+                  <ul class="mobj-list" id="briefObjectives"></ul>
+                </div>
+                <div class="brief-page" data-brief-page="2" hidden>
+                  <div class="bm-label bm-label-fail mono">FAIL IF</div>
+                  <ul class="mfail-list" id="briefFails"></ul>
+                  <div class="bm-new mono"><span class="bm-label">NEW ASSETS</span> <span id="briefNewAssets"></span></div>
+                  <p class="bm-tip" id="briefTip" hidden><span class="bm-label mono">TIP</span> <span id="briefTipText"></span></p>
+                </div>
+              </div>
+              <div class="brief-end" id="briefEnd" aria-hidden="true"></div>
+            </div>
+            <div class="btn-group brief-actions">
+              <span class="brief-cue" id="briefScrollCue">SCROLL TO READ</span>
+              <span class="brief-pager mono" id="briefPager" aria-live="polite" hidden></span>
+              <button type="button" class="btn brief-back" id="briefBackBtn" hidden>Back</button>
+              <button type="button" class="btn btn-accent brief-next" id="briefNextBtn" hidden disabled>Next</button>
+              <button type="button" class="btn btn-accent" id="briefCommenceBtn" disabled>Acknowledge</button>
+            </div>
+          </div>
+
+          <div class="debrief" id="debriefModal" role="dialog" aria-modal="true" aria-labelledby="debriefTitle">
+            <div class="debrief-band" id="debriefTally">
+              <div class="debrief-head">
+                <h2 id="debriefTitle">05:00 Z — Shift Debrief</h2>
+                <p id="debriefSummary">RQ-4 Global Hawk ISR sortie complete.</p>
+                <div class="fail-card" id="failCard" hidden><div class="fail-kicker mono">NIGHT FAILED</div><div class="fail-reason" id="failReason"></div><div class="fail-bank mono" id="failBank"></div><div class="fail-hint">Retry Night restarts this night with the bank you had when the shift began. Any bank draws from this night are refunded.</div></div>
+                <div class="fail-card mission-card" id="missionCard" hidden><div class="fail-kicker mono">NIGHT COMPLETE</div><div class="mc-title mono" id="missionCardTitle"></div><ul class="mobj-list" id="missionCardList"></ul><div class="fail-bank mono" id="missionCardBank"></div></div>
+              </div>
+              <div class="debrief-breakdown" id="debriefBreakdown" aria-label="Income statement for the shift">
+                <div class="breakdown-list income-statement" id="breakdownList"></div>
+              </div>
+              <div class="debrief-totals">
+                <div class="breakdown-total">
+                  <span class="stat-label">GRAND TOTAL</span>
+                  <span class="mono" id="debriefScoreGrand">0</span>
+                  <span class="score-unit">FUNDS</span>
+                  <span class="stat-value" id="debriefScore" hidden>$0</span>
+                </div>
+                <div class="breakdown-stage mono" id="breakdownStage"></div>
+                <div class="breakdown-meta mono" id="breakdownMeta"></div>
+              </div>
+            </div>
+            <div class="finale-card" id="finaleCard" hidden>
+              <div class="finale-kicker mono">CAMPAIGN COMPLETE // CEDAR EYES ONLY</div>
+              <div class="finale-head mono">Night 11 of 11 - Mission Complete</div>
+              <p class="finale-text">Management believes this is the tail end of the flap. This night was the hardest. Our budget is approved for next year, something about needing you in New Mexico? Anyways, that's the demo. Hope you enjoyed it!</p>
+              <p class="finale-disclaimer mono">ANY RESEMBLANCE TO ACTUAL PROGRAMS, AGENCIES OR OWLS IS A CLERICAL ERROR.</p>
+              <div class="finale-bank mono" id="finaleBank"></div>
+            </div>
+            <aside class="whistle-clip" id="whistleClip" hidden>
+              <div class="daily-post" id="dailyPost" hidden>
+                <div class="dp-mast">The Daily Post</div>
+                <div class="dp-date mono" id="whistleDate">NATIONAL EDITION</div>
+                <h3 id="whistleHed"></h3>
+                <p class="dp-dek" id="whistleDek"></p>
+                <p class="dp-body" id="whistleBody"></p>
+              </div>
+              <div class="viral-beat" id="viralBeat" hidden>
+                <div class="viral-kicker mono" id="viralKicker">VIRAL POST CONTAINED</div>
+                <div class="x-thread" id="viralThread"></div>
+              </div>
+            </aside>
+            <div class="debrief-main">
+              <div class="montage-col">
+                <div class="capture-reel" id="captureReel" aria-label="Player capture reel">
+                  <button type="button" class="reel-arrow reel-prev" id="reelPrev" aria-label="Previous capture">‹</button>
+                  <div class="reel-window">
+                    <div class="reel-track" id="reelTrack"></div>
+                  </div>
+                  <button type="button" class="reel-arrow reel-next" id="reelNext" aria-label="Next capture">›</button>
+                </div>
+                <div class="montage-card mono" id="montageCard"></div>
+              </div>
+              <div class="debrief-feed" id="debriefFeed" aria-label="Shift civilian feed replay"></div>
+            </div>
+            <div class="btn-group">
+              <div class="debrief-foot-totals mono" id="debriefFootTotals" hidden></div>
+              <button type="button" class="btn btn-accent" id="restartShiftBtn">Retry Night</button>
+              <button type="button" class="btn" id="nextNightBtn" hidden>Next Night</button>
+              <button type="button" class="btn btn-tech" id="debriefTechBtn" title="Spend the campaign bank on research">R&amp;D / Tech</button>
+            </div>
+          </div>
+
+          <div class="still-lightbox" id="stillLightbox" hidden>
+            <button type="button" class="still-lightbox-close" id="stillLightboxClose" aria-label="Close still">✕</button>
+            <img id="stillLightboxImg" alt="Civilian phone still, enlarged">
+          </div>
+
+          <div class="civ-alert-host" id="civAlertHost" aria-live="polite"></div>
+
+          <div class="overworld" id="overworldModal" hidden role="dialog" aria-modal="true" aria-labelledby="overworldTitle">
+            <header class="ow-head">
+              <div>
+                <div class="ow-kicker mono" id="overworldClass">CLASSIFIED // ORCON // CEDAR EYES ONLY</div>
+                <h2 id="overworldTitle">CEDAR THEATER COMMAND: CONTINENTAL OPERATIONS</h2>
+              </div>
+              <div class="ow-head-btns"><button type="button" class="btn" id="owTipsBtn" title="Show every one-time tip again (and turn tips on)">Show Tips Again</button><button type="button" class="btn btn-reset" id="owResetBtn" title="Clear bankroll and night unlocks">Reset Campaign</button><button type="button" class="btn" id="owHeadClose">Close</button></div>
+            </header>
+            <div class="ow-body">
+              <div class="ow-map" id="overworldMap"></div>
+              <aside class="ow-brief" id="overworldBrief"></aside>
+            </div>
+            <p class="ow-disclaimer mono">THIS GAME IS A PARODY AND NOT MEANT TO DEPICT REAL EVENTS, GOVERNMENT OPERATIONS, OR PEOPLE IN REAL LIFE</p>
+          </div>
+        </div>
+
+        <div class="deck">
+          <div class="deploy-row">
+            <div class="deploy-slots" role="group" aria-label="Deploy">
+              <div class="supply-readout mono" id="supplyReadout" hidden>
+                <span class="supply-label">SUP</span>
+                <span class="supply-bar" aria-hidden="true"><i class="supply-allot" id="supplyAllotFill"></i><i class="supply-od" id="supplyOdFill"></i><i class="supply-tick" id="supplyTick"></i></span>
+                <span class="supply-nums" id="supplyNums">0/0</span>
+                <button type="button" class="btn btn-buy-supply" id="buySupplyBtn" hidden title="Pay for extra supply from the campaign bank. It raises tonight's allotment, so no whistleblower risk.">BUY +2 SUP</button>
+              </div>
+              <div class="deploy-group" data-caption="PRE-SHIFT">
+                <div class="btn tool deploy-slot" data-tool="ORBIT" draggable="true" role="button" tabindex="0" title="1 — Global Hawk: click ground to orbit, click a contact to follow (X releases). B = RTB to the DUMB"><i class="icon-reaper"></i><span class="slot-key mono">1</span><span class="slot-name mono">GLOBAL HAWK</span></div>
+                <div class="btn tool deploy-slot" data-tool="CANNON" draggable="true" role="button" tabindex="0" title="2 — Cannon (pre-shift placement and aim; locked in place once the shift starts, always on auto-fire)"><i class="icon-cannon"></i><span class="slot-key mono">2</span><span class="slot-name mono">CANNON</span></div>
+                <div class="btn tool deploy-slot" data-tool="SAM" draggable="true" role="button" tabindex="0" title="3 — SAM site (pre-shift)"><i class="icon-sam"></i><span class="slot-key mono">3</span><span class="slot-name mono">SAM</span></div>
+                <div class="btn tool deploy-slot" data-tool="RADAR" draggable="true" role="button" tabindex="0" title="4 — Radar station (pre-shift): IDs and cues guns"><i class="icon-radar"></i><span class="slot-key mono">4</span><span class="slot-name mono">RADAR</span></div>
+                <div class="btn tool deploy-slot" data-tool="LURE" draggable="true" role="button" tabindex="0" title="5 — P3 beacon (pre-shift)"><i class="icon-lure"></i><span class="slot-key mono">5</span><span class="slot-name mono">P3 BEACON</span></div>
+                <div class="btn tool deploy-slot" data-tool="JAMMER" draggable="true" role="button" tabindex="0" title="6 — EW jammer (pre-shift); J fires the burst"><i class="icon-jammer"></i><span class="slot-key mono">6</span><span class="slot-name mono">JAMMER</span></div>
+                <div class="btn tool deploy-slot" data-tool="TEAM" draggable="true" role="button" tabindex="0" title="7 — Ground team post (pre-shift; live: automatic, paint a crash to send it further)"><i class="icon-team"></i><span class="slot-key mono">7</span><span class="slot-name mono">TEAM</span></div>
+              </div>
+              <div class="deploy-group is-mid" data-caption="MID-SHIFT">
+                <div class="btn tool deploy-slot" data-tool="ROADBLOCK" draggable="true" role="button" tabindex="0" title="8 — Roadblock (mid-shift: $150,000 from program funds)"><i class="icon-roadblock"></i><span class="slot-key mono">8</span><span class="slot-name mono">ROADBLOCK</span></div>
+                <div class="btn tool deploy-slot" data-tool="DISINFO" draggable="true" role="button" tabindex="0" title="9 — Disinformation squad over a town (mid-shift: $300,000 from program funds)"><i class="icon-disinfo"></i><span class="slot-key mono">9</span><span class="slot-name mono">DISINFO</span></div>
+                <div class="btn tool deploy-slot" data-tool="ARV" draggable="true" role="button" tabindex="0" title="0 — ARV: 3 hull points = 1 ARV (mid-shift)"><i class="icon-arv"></i><span class="slot-key mono">0</span><span class="slot-name mono">ARV</span><span class="slot-badge mono" id="arvBadge" hidden>0</span></div>
+                <div class="btn tool deploy-slot" data-tool="PRED" draggable="true" role="button" tabindex="0" title="P — MQ-1 Predator strike: identify a contact with the Global Hawk camera, then click it (or H) to Hellfire it if in range; out of range it vectors in. Click ground: orbit."><i class="icon-pred"></i><span class="slot-key mono">P</span><span class="slot-name mono">MQ-1</span></div>
+              </div>
+              <div class="hull-readout mono" id="arvHullReadout" hidden title="Hull points this shift: intact craft = 2, recovered wreck = 1. 3 points = 1 ARV.">HULL PTS <b id="hullNums">0/3</b></div>
+            </div>
+            <div class="live-ctrl">
+              <button type="button" class="btn" id="lureBtn" title="L">Beacon —</button>
+              <button type="button" class="btn" id="cannonBtn" title="Cannons are locked in place and always on auto-fire during the shift (F shows status)">Cannon —</button>
+              <button type="button" class="btn" id="jammerBtn" title="J">EW Burst —</button>
+              <button type="button" class="btn btn-blackout" id="blackoutBtn" title="M — Media blackout: hold civilian posts for 20s ($400,000, 60s cooldown). Conspiracy drive-bys ignore it." hidden>Blackout (M)</button>
+              <button type="button" class="btn" id="dispatchBtn" title="G — recall to post (teams auto-recover inside their ring; paint a crash with the camera to send one further)">Recall Team</button>
+              <button type="button" class="btn" id="followBtn" title="X">Follow —</button>
+              <button type="button" class="btn" id="rtbGhBtn" title="B" hidden>GH RTB (B)</button>
+              <button type="button" class="btn" id="rtbPredBtn" title="Shift+B" hidden>MQ-1 —</button>
+              <button type="button" class="btn btn-hellfire" id="hellfireBtn" title="H — fire at the pod lock or the MQ-1 track" hidden>HELLFIRE —</button>
+            </div>
+          </div>
+          <div class="cmd-row">
+            <button type="button" class="btn btn-accent" id="shiftActionBtn">Commence Shift</button>
+            <button type="button" class="btn" id="theaterBtn">Theater</button>
+            <button type="button" class="btn" id="briefBtn">Brief</button>
+            <button type="button" class="btn" id="podToggleBtn">[ TARGET ]</button>
+            <button type="button" class="btn" id="polarityBtn">WHOT</button>
+            <button type="button" class="btn" id="zoomBtn">1.0x</button>
+            <button type="button" class="btn" id="nextUnknownBtn" title="N — lock the next UNKNOWN in the camera view" hidden>NEXT UNKNOWN (N)</button>
+            <button type="button" class="btn" id="altitudeBtn" title="R — lower = sharper captures, louder to civilians">ALT MED</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="civnet" id="civnetPanel">
+        <header class="civnet-head">
+          <span class="civnet-live" aria-hidden="true"></span>
+          <div class="civnet-titles">
+            <div class="civnet-title">SIGINT // CIVNET-NV-09</div>
+            <div class="civnet-sub mono" id="civnetClock">21:00 Z · STANDBY</div>
+          </div>
+          <div class="civnet-count mono" id="civnetCount">0 PKT</div>
+        </header>
+        <div class="civnet-feed" id="socialFeed" aria-live="polite" aria-label="Civilian social media intercepts"></div>
+      </aside>
+    </div>
+
+    <footer class="legend">
+      <div class="tiers">
+        <span class="tier"><span class="swatch" style="--c:#4fc3f7"></span>Passive</span>
+        <span class="tier"><span class="swatch" style="--c:#ffb74d"></span>Evasive</span>
+        <span class="tier"><span class="swatch" style="--c:#ce93d8"></span>Prismatic</span>
+        <span class="tier"><span class="swatch" style="--c:#ff5252"></span>Crimson</span>
+        <span class="tier"><span class="swatch swatch-ring" style="--c:#ffba5a"></span>Sighting radius</span>
+      </div>
+      <span class="hint">1–9 Tool · 0 ARV · P MQ-1 / Drag to Deploy · WASD Pan · RMB Orbit · R Alt · L Beacon · F Cannon · J EW Burst · G Recall · T/Space Pod · N Next Unknown · C Polarity · Z Zoom · Esc Pause/Exit</span>
+    </footer>
+  </div>
+  <div class="crt-overlay" aria-hidden="true"></div>
+</body>
+</html>

@@ -1,0 +1,343 @@
+/* Tech screen styles, scoped under .tech-modal */
+.tech-modal {
+  position: fixed; inset: 0; z-index: 9000;
+  background: rgba(2, 6, 8, 0.82);
+  display: flex; align-items: center; justify-content: center;
+  color: #dcebe7;
+}
+.tech-modal * { box-sizing: border-box; }
+.tech-modal .tech-window {
+  width: min(1560px, 96vw); height: min(880px, 92vh);
+  background: #050b0d; border: 1px solid #1d3138;
+  box-shadow: 0 0 40px rgba(45, 212, 191, 0.12);
+  display: flex; flex-direction: column;
+}
+.tech-modal .tech-head {
+  display: flex; align-items: center; gap: 24px;
+  padding: 10px 18px; background: #0a1417; border-bottom: 1px solid #1d3138;
+}
+.tech-modal .tech-head h1 {
+  margin: 0; font-size: 18px; letter-spacing: 0.18em; color: #2dd4bf;
+  font-family: "IBM Plex Mono", monospace; font-weight: 600;
+}
+.tech-modal .tech-stats {
+  margin-left: auto; display: flex; gap: 22px;
+  font-family: "IBM Plex Mono", monospace; font-size: 13px; color: #4f6661;
+}
+.tech-modal .tech-stats b { color: #7dd3fc; font-weight: 600; }
+.tech-modal .tech-close {
+  background: transparent; color: #dcebe7; border: 1px solid #1d3138;
+  padding: 6px 16px; cursor: pointer; font: inherit;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+.tech-modal .tech-close:hover { border-color: #2dd4bf; color: #2dd4bf; }
+
+.tech-modal .tech-body { flex: 1; display: flex; min-height: 0; }
+.tech-modal .tech-lanelabels {
+  position: relative; flex: 0 0 130px; margin-top: 0;
+  border-right: 1px solid #1d3138; background: #0a1417;
+}
+.tech-modal .tech-lanelabel {
+  position: absolute; left: 0; right: 0; padding: 8px 10px;
+  display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  border-bottom: 1px dashed #1d3138;
+}
+.tech-modal .tech-lanelabel b {
+  color: #2dd4bf; font-size: 13px; letter-spacing: 0.14em;
+  font-family: "IBM Plex Mono", monospace;
+}
+.tech-modal .tech-lanelabel span { color: #4f6661; font-size: 10.5px; line-height: 1.3; }
+
+.tech-modal .tech-scroll { flex: 1; overflow: auto; position: relative; }
+.tech-modal .tech-canvas { position: relative; }
+.tech-modal .tech-colhead {
+  position: absolute; top: 8px; text-align: center;
+  font-family: "IBM Plex Mono", monospace; font-size: 11px;
+  letter-spacing: 0.2em; color: #1d3138;
+}
+.tech-modal .tech-lane {
+  position: absolute; left: 0; background: rgba(10, 20, 23, 0.55);
+  border-top: 1px solid #12232a; border-bottom: 1px solid #12232a;
+}
+.tech-modal .tech-links { position: absolute; left: 0; top: 0; pointer-events: none; }
+.tech-modal .tlink { fill: none; stroke-width: 2; }
+.tech-modal .tlink.owned { stroke: #2dd4bf; filter: drop-shadow(0 0 3px #2dd4bf); }
+.tech-modal .tlink.avail { stroke: #7dd3fc; stroke-dasharray: 5 4; opacity: 0.6; }
+.tech-modal .tlink.locked { stroke: #2a3a3d; }
+.tech-modal .tlink.hot { stroke: #f1b84b; opacity: 1; filter: drop-shadow(0 0 3px #f1b84b); }
+
+.tech-modal .tech-node {
+  position: absolute; text-align: left; cursor: pointer; padding: 6px 10px;
+  background: #0a1417; color: #dcebe7; border: 0; font: inherit;
+  display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto; gap: 1px 6px;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  box-shadow: inset 0 0 0 1px #1d3138;
+  background-image: linear-gradient(#1d3138, #1d3138);
+  background-size: 100% 100%;
+}
+.tech-modal .tech-node::before {
+  content: ""; position: absolute; inset: 1px; background: #0a1417; z-index: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+}
+.tech-modal .tech-node > * { position: relative; z-index: 1; }
+.tech-modal .tn-code { font-family: "IBM Plex Mono", monospace; font-size: 10px; color: #4f6661; letter-spacing: 0.1em; }
+.tech-modal .tn-glyph { font-size: 12px; color: #4f6661; text-align: right; }
+.tech-modal .tn-name { grid-column: 1 / 3; font-size: 12.5px; font-weight: 600; line-height: 1.15; }
+.tech-modal .tn-cost { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: #7dd3fc; }
+.tech-modal .tn-tag {
+  justify-self: end; font-family: "IBM Plex Mono", monospace; font-size: 9px;
+  color: #4f6661; letter-spacing: 0.1em;
+}
+.tech-modal .tech-node.owned { background-image: linear-gradient(#2dd4bf, #2dd4bf); }
+.tech-modal .tech-node.owned::before { background: #0f3a38; }
+.tech-modal .tech-node.owned .tn-glyph, .tech-modal .tech-node.owned .tn-cost { color: #2dd4bf; }
+.tech-modal .tech-node.available { background-image: linear-gradient(#7dd3fc, #7dd3fc); animation: techPulse 1.8s ease-in-out infinite; }
+.tech-modal .tech-node.available .tn-glyph { color: #7dd3fc; }
+.tech-modal .tech-node.poor { background-image: linear-gradient(#6b5420, #6b5420); }
+.tech-modal .tech-node.poor .tn-cost, .tech-modal .tech-node.poor .tn-glyph { color: #f1b84b; }
+.tech-modal .tech-node.locked, .tech-modal .tech-node.night { opacity: 0.55; }
+.tech-modal .tech-node.locked .tn-name, .tech-modal .tech-node.night .tn-name { color: #4f6661; }
+.tech-modal .tech-node.chain { background-image: linear-gradient(#f1b84b, #f1b84b); opacity: 1; }
+.tech-modal .tech-node.sel { background-image: linear-gradient(#dcebe7, #dcebe7); opacity: 1; }
+.tech-modal .tech-node:focus-visible { outline: 2px solid #f1b84b; outline-offset: 2px; }
+@keyframes techPulse {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(125, 211, 252, 0)); }
+  50% { filter: drop-shadow(0 0 6px rgba(125, 211, 252, 0.7)); }
+}
+
+.tech-modal .tech-panel {
+  flex: 0 0 320px; padding: 16px 18px; overflow-y: auto;
+  background: #0a1417; border-left: 1px solid #1d3138;
+}
+.tech-modal .tp-code { font-family: "IBM Plex Mono", monospace; color: #4f6661; font-size: 12px; letter-spacing: 0.14em; }
+.tech-modal .tech-panel h2 { margin: 4px 0 2px; font-size: 20px; color: #dcebe7; }
+.tech-modal .tp-meta { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: #2dd4bf; letter-spacing: 0.12em; margin-bottom: 12px; }
+.tech-modal .tp-desc { color: #8aa39d; font-size: 13px; font-style: italic; line-height: 1.45; margin: 0 0 10px; }
+.tech-modal .tp-effect { font-size: 14px; line-height: 1.45; margin: 0 0 12px; padding: 8px 10px; border-left: 3px solid #2dd4bf; background: #0f1f23; }
+.tech-modal .tp-cost { font-family: "IBM Plex Mono", monospace; font-size: 22px; color: #7dd3fc; margin-bottom: 12px; }
+.tech-modal .tp-sub { font-size: 10.5px; letter-spacing: 0.16em; color: #4f6661; margin-bottom: 4px; }
+.tech-modal .tp-req { list-style: none; margin: 0 0 12px; padding: 0; font-size: 13px; color: #8aa39d; }
+.tech-modal .tp-req li { padding: 2px 0; }
+.tech-modal .tp-req li.ok { color: #2dd4bf; }
+.tech-modal .tp-reason { min-height: 20px; font-size: 13px; margin-bottom: 12px; color: #4f6661; }
+.tech-modal .tp-reason.poor { color: #f1b84b; }
+.tech-modal .tp-reason.owned { color: #2dd4bf; }
+.tech-modal .tp-buy {
+  width: 100%; padding: 11px; cursor: pointer; font: inherit; font-weight: 700;
+  letter-spacing: 0.16em; background: #2dd4bf; color: #04201d; border: 0;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+.tech-modal .tp-buy:hover:not(:disabled) { background: #5eead4; }
+.tech-modal .tp-buy:disabled { background: #1d3138; color: #4f6661; cursor: not-allowed; }
+
+.tech-modal .tech-legend {
+  display: flex; gap: 22px; padding: 8px 18px; font-size: 12px; color: #4f6661;
+  background: #0a1417; border-top: 1px solid #1d3138;
+}
+.tech-modal .tech-legend span { display: flex; align-items: center; gap: 6px; }
+.tech-modal .lg { width: 14px; height: 10px; display: inline-block; border: 1px solid #1d3138; }
+.tech-modal .lg.owned { background: #0f3a38; border-color: #2dd4bf; }
+.tech-modal .lg.available { border-color: #7dd3fc; }
+.tech-modal .lg.poor { border-color: #f1b84b; }
+.tech-modal .lg.locked { opacity: 0.5; }
+
+@media (max-width: 1100px) {
+  .tech-modal .tech-panel { flex-basis: 250px; }
+  .tech-modal .tech-lanelabels { flex-basis: 100px; }
+}
+
+.fail-card { margin: 10px 0 12px; padding: 12px 14px; border: 1px solid rgba(248, 113, 113, 0.6); border-left: 4px solid #f87171; background: rgba(60, 12, 14, 0.75); }
+.fail-card .fail-kicker { color: #f87171; font-size: 12px; letter-spacing: 0.18em; font-weight: 700; margin-bottom: 4px; }
+.fail-card .fail-reason { color: #fde2e2; font-size: 14px; margin-bottom: 6px; }
+.fail-card .fail-bank { color: #f1b84b; font-size: 11.5px; letter-spacing: 0.06em; margin-bottom: 4px; }
+.fail-card .fail-hint { color: #b9a5a5; font-size: 11.5px; }
+.btn.btn-tech { border-color: rgba(45, 212, 191, 0.6); color: #5eead4; }
+.btn.btn-tech:hover { background: rgba(45, 212, 191, 0.12); }
+.ow-mission { flex-wrap: wrap; }
+.ow-mission-new { flex-basis: 100%; display: block; font-size: 9.5px; letter-spacing: 0.08em; color: #5eead4; opacity: 0.85; margin-top: 2px; text-align: left; }
+.ow-mission.is-locked .ow-mission-new { color: #4f6661; }
+.tech-modal.has-chain .tech-node:not(.is-chain) { opacity: 0.4; }
+.tech-modal .tech-node.is-chain { box-shadow: 0 0 0 1px #7dd3fc, 0 0 14px rgba(125, 211, 252, 0.35); }
+.tech-modal .tech-lanelabels { overflow: hidden; }
+.ow-mission .ow-mission-new { grid-column: 2 / -1; color: #7ee8d8; opacity: 1; white-space: normal; word-break: normal; }
+.ow-mission.is-locked .ow-mission-new { color: #6b827d; }
+.tech-modal .tech-node .tn-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.tech-modal.has-chain .tech-node:not(.is-chain) { opacity: 0.62; }
+#debriefModal .fail-card { padding: 14px 16px 14px 18px; }
+#debriefModal .fail-card .fail-reason { color: #fff1f1; }
+#debriefModal .fail-card .fail-bank { color: #ffd59a; }
+#debriefModal .fail-card .fail-hint { color: #f0dede; }
+
+.tech-modal.tech-r3 .tech-window { max-width: 100vw; }
+.tech-modal.tech-r3 .tech-head { flex: 0 0 auto; }
+.tech-r3 .tr-hint {
+  flex: 0 0 auto; margin: 0; padding: 5px 18px; font-size: 11.5px; line-height: 1.35; color: #8aa39d;
+  border-bottom: 1px solid #12232a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tech-r3 .tq-note { flex: 0 0 auto; margin-bottom: 8px; }
+.tech-modal.tech-r3 .tech-scroll {
+  min-width: 0; min-height: 0; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y; scrollbar-width: thin; scrollbar-color: #1d3138 transparent;
+}
+.tech-r3 .tech-colheads {
+  position: sticky; top: 0; z-index: 4; background: rgba(5, 11, 13, 0.94); border-bottom: 1px solid #12232a;
+}
+.tech-modal.tech-r3 .tech-colhead { top: 0; color: #4f6661; font-size: 10.5px; }
+.tech-r3 .tech-lane.is-locked { background: rgba(6, 12, 14, 0.75); }
+/* Lane label: sticky left column inside its lane (wide) or a strip on top of the lane (tight). */
+.tech-modal.tech-r3 .tech-lanelabel {
+  position: sticky; left: 0; right: auto; z-index: 3; height: 100%; padding: 8px 10px;
+  background: #0a1417; border-right: 1px solid #1d3138; border-bottom: 0;
+}
+.tech-modal.tech-r3 .tech-lanelabel b { font-size: 11.5px; letter-spacing: 0.08em; }
+.tech-modal.tech-r3 .tech-lanelabel .tl-count {
+  font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: 0.08em; color: #4f6661;
+}
+.tech-modal.tech-r3 .tech-lane.is-locked .tl-count { color: #f1b84b; }
+.tech-modal.tech-r3 .tech-lane.is-locked .tech-lanelabel b { color: #4f8a82; }
+
+.tech-modal.tech-r3 .tech-node {
+  padding: 6px 9px; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden;
+  -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+}
+.tech-modal.tech-r3 .tech-node .tn-code { line-height: 12px; white-space: nowrap; }
+.tech-modal.tech-r3 .tech-node .tn-glyph { line-height: 12px; font-size: 11px; }
+.tech-modal.tech-r3 .tech-node .tn-name {
+  font-size: 12px; white-space: normal; text-overflow: clip; overflow: hidden;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+}
+.tech-modal.tech-r3 .tech-node .tn-cost { line-height: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tech-modal.tech-r3 .tech-node .tn-tag { line-height: 13px; align-self: end; }
+.tech-modal.tech-r3 .tech-node.tech-gate { grid-template-rows: auto minmax(0, 1fr); }
+.tech-modal.tech-r3 .tech-node.tech-gate .tn-name {
+  font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: 0.04em;
+}
+.tech-modal.tech-r3 .tech-node.tech-gate.owned .tn-name { color: #2dd4bf; }
+.tech-modal.tech-r3 .tech-node.tech-cap .tn-code { color: #b08a3c; }
+/* Chain: selected / hovered line back to the gate goes gold, the rest dims. */
+.tech-modal.tech-r3.has-chain .tech-node:not(.is-chain) { opacity: 0.38; animation: none; }
+.tech-modal.tech-r3 .tech-node.is-chain { background-image: linear-gradient(#f1b84b, #f1b84b); opacity: 1; box-shadow: none; }
+.tech-modal.tech-r3 .tech-node.sel { background-image: linear-gradient(#dcebe7, #dcebe7); opacity: 1; }
+.tech-modal.tech-r3 .tech-node.sel::before { inset: 2px; }
+.tech-r3.has-chain .tlink:not(.hot) { opacity: 0.35; }
+.tech-r3 .tlink.hot { stroke-dasharray: none; }
+
+/* Detail panel: scrolling body + pinned foot (reason, BUY / UPGRADE button). */
+.tech-modal.tech-r3 .tech-panel { flex: 0 0 300px; padding: 0; overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
+.tech-r3 .tp-scroll {
+  position: relative; flex: 0 1 auto; min-height: 0; overflow-y: auto; padding: 16px 18px 2px;
+  overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #1d3138 transparent;
+}
+.tech-r3 .tp-foot { flex: 0 0 auto; padding: 6px 18px 16px; }
+.tech-r3 .tp-foot-price { display: none; font-family: "IBM Plex Mono", monospace; color: #7dd3fc; font-variant-numeric: tabular-nums; }
+.tech-r3 .tp-foot-price.poor, .tech-modal.tech-r3 .tp-cost.poor { color: #f1b84b; }
+.tech-r3 .tp-x {
+  position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; padding: 0; cursor: pointer;
+  background: transparent; color: #4f6661; border: 1px solid #1d3138; font: inherit; font-size: 13px;
+}
+.tech-r3 .tp-x:hover { color: #2dd4bf; border-color: #2dd4bf; }
+.tech-modal.tech-r3 .tech-panel h2 { padding-right: 30px; line-height: 1.2; }
+.tech-r3 .tp-pips { margin-left: 6px; letter-spacing: 0.15em; }
+.tech-r3 .tp-effect > div + div { margin-top: 4px; }
+.tech-r3 .tp-k {
+  display: inline-block; min-width: 3.4em; font-family: "IBM Plex Mono", monospace; font-size: 9.5px;
+  letter-spacing: 0.12em; color: #4f6661;
+}
+.tech-r3 .tp-next { color: #7dd3fc; }
+.tech-r3 .tp-next .tp-k { color: #3b82a6; }
+.tech-r3 .tp-view { font-size: 12px; line-height: 1.4; color: #8aa39d; margin: 0 0 10px; }
+.tech-modal.tech-r3 .tp-reason { margin-bottom: 8px; }
+.tech-modal.tech-r3 .tp-buy { min-height: 44px; }
+.tech-modal.tech-r3 .tp-buy:focus-visible, .tech-r3 .tp-x:focus-visible { outline: 2px solid #f1b84b; outline-offset: 2px; }
+.tech-modal.tech-r3 .tech-panel:focus { outline: none; }
+.tech-modal.tech-r3 .tech-panel:focus-visible { outline: 2px solid #f1b84b; outline-offset: -2px; }
+.tech-modal.tech-r3 .tech-legend { flex: 0 0 auto; flex-wrap: wrap; }
+.tech-r3 .lg.chain { border-color: #f1b84b; }
+@media (min-width: 1500px) { .tech-modal.tech-r3 .tech-panel { flex-basis: 320px; } }
+@media (prefers-reduced-motion: reduce) { .tech-modal.tech-r3 .tech-node.available { animation: none; } }
+
+@media (max-width: 760px), (max-height: 520px) {
+  .tech-modal.tech-r3 .tech-window {
+    width: 100vw; height: 100vh; height: 100dvh; border: 0;
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  }
+  .tech-modal.tech-r3 .tech-head { padding: 5px 10px; gap: 4px 12px; }
+  .tech-modal.tech-r3 .tech-head h1 { font-size: 14px; letter-spacing: 0.12em; white-space: nowrap; }
+  .tech-modal.tech-r3 .tech-stats { gap: 4px 12px; font-size: 12px; white-space: nowrap; }
+  .tech-modal.tech-r3 .tech-close { min-height: 38px; padding: 4px 14px; }
+  .tech-modal.tech-r3 .tech-lanelabel {
+    display: flex; flex-direction: row; align-items: center; gap: 8px; width: max-content; max-width: 100vw;
+    padding: 0 8px; border-right: 0; background: rgba(5, 11, 13, 0.92);
+  }
+  .tech-modal.tech-r3 .tech-lanelabel b { font-size: 11px; white-space: nowrap; }
+  .tech-modal.tech-r3 .tech-lanelabel .tl-blurb { display: none; }
+  .tech-modal.tech-r3 .tech-colhead { font-size: 9.5px; }
+  .tech-modal.tech-r3 .tech-node { padding: 5px 8px; }
+  .tech-modal.tech-r3 .tech-node .tn-code { font-size: 9px; line-height: 11px; letter-spacing: 0.06em; }
+  .tech-modal.tech-r3 .tech-node .tn-glyph { font-size: 10px; line-height: 11px; }
+  .tech-modal.tech-r3 .tech-node .tn-name { font-size: 11px; }
+  .tech-modal.tech-r3 .tech-node .tn-cost { font-size: 10.5px; line-height: 12px; }
+  .tech-modal.tech-r3 .tech-node .tn-tag { display: none; }
+  .tech-modal.tech-r3 .tech-node.tech-gate .tn-name { font-size: 10px; letter-spacing: 0.02em; }
+  /* Narrow side panel by default (landscape); nothing selected = no panel, the graph gets it all. */
+  .tech-modal.tech-r3 .tech-panel { flex-basis: 236px; }
+  .tech-modal.tech-r3 .tech-panel.is-empty { display: none; }
+  .tech-r3 .tp-scroll { padding: 8px 12px 2px; }
+  .tech-r3 .tp-foot { padding: 4px 12px 8px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 10px; }
+  .tech-modal.tech-r3 .tp-reason { grid-column: 1 / -1; min-height: 0; margin: 0; font-size: 12px; }
+  .tech-r3 .tp-foot-price { display: block; font-size: 15px; }
+  .tech-modal.tech-r3 .tp-cost { display: none; }
+  .tech-r3 .tp-foot { padding-top: 6px; border-top: 1px solid #1d3138; background: #0a1417; }
+  .tech-r3 .tp-foot-price { font-size: 13.5px; white-space: nowrap; }
+  .tech-modal.tech-r3 .tp-buy {
+    padding: 8px 10px; font-size: 12.5px; letter-spacing: 0.08em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .tech-r3 .tp-reason + .tp-buy { grid-column: 1 / -1; }
+  .tech-modal.tech-r3 .tp-code { font-size: 10.5px; }
+  .tech-modal.tech-r3 .tech-panel h2 { font-size: 16px; margin: 2px 0; }
+  .tech-modal.tech-r3 .tp-meta { font-size: 10.5px; margin-bottom: 6px; }
+  .tech-modal.tech-r3 .tp-desc { font-size: 12px; line-height: 1.35; margin-bottom: 6px; }
+  .tech-modal.tech-r3 .tp-effect { font-size: 12.5px; line-height: 1.35; padding: 6px 8px; margin-bottom: 8px; }
+  .tech-modal.tech-r3 .tp-req { font-size: 12px; margin-bottom: 6px; }
+  .tech-r3 .tp-view { font-size: 11.5px; margin-bottom: 6px; }
+  .tech-r3 .tp-x { top: 4px; right: 6px; width: 36px; height: 36px; }
+  .tech-modal.tech-r3 .tech-legend { padding: 4px 10px; gap: 2px 12px; font-size: 10.5px; }
+}
+/* Portrait phones: detail panel is a bottom sheet (max 45% of the body), graph stays above it. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .tech-modal.tech-r3 .tech-head { flex-wrap: wrap; }
+  .tech-modal.tech-r3 .tech-close { margin-left: auto; min-height: 40px; }
+  .tech-modal.tech-r3 .tech-stats { margin-left: 0; }
+  .tech-r3 .tr-hint {
+    padding: 4px 10px; font-size: 11px; white-space: normal;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3;
+  }
+  .tech-modal.tech-r3 .tech-body { flex-direction: column; }
+  .tech-modal.tech-r3 .tech-scroll { flex: 1 1 0; }
+  .tech-modal.tech-r3 .tech-panel {
+    flex: 0 0 auto; width: auto; max-height: 45%; border-left: 0; border-top: 1px solid #2dd4bf;
+    box-shadow: 0 -8px 18px rgba(0, 0, 0, 0.55);
+  }
+  .tech-modal.tech-r3 .tp-desc { display: none; }
+  .tech-modal.tech-r3 .tp-meta { margin-bottom: 4px; }
+  .tech-modal.tech-r3 .tp-effect { font-size: 12px; line-height: 1.3; padding: 4px 8px; margin-bottom: 6px; }
+  .tech-r3 .tp-effect > div + div { margin-top: 2px; }
+  .tech-modal.tech-r3 .tp-req { margin-bottom: 4px; }
+  .tech-modal.tech-r3 .tp-req li { padding: 1px 0; }
+  .tech-r3 .tp-scroll.is-cap { display: flex; flex-direction: column; }
+  .tech-r3 .tp-scroll.is-cap > .tp-effect,
+  .tech-r3 .tp-scroll.is-cap > .tp-cost,
+  .tech-r3 .tp-scroll.is-cap > .tp-view { order: 2; }
+}
+@media (max-width: 520px) { .tech-r3 .tr-h1x { display: none; } }
+/* Short landscape (844x390): one-line header, no hint or legend, panel on the right. */
+@media (max-height: 520px) {
+  .tech-modal.tech-r3 .tech-head { flex-wrap: nowrap; padding: 3px 10px; }
+  .tech-modal.tech-r3 .tech-close { min-height: 34px; }
+  .tech-r3 .tr-hint, .tech-modal.tech-r3 .tech-legend { display: none; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .tech-modal.tech-r3 .tech-body { flex-direction: row; }
+  .tech-modal.tech-r3 .tech-panel { flex: 0 0 236px; max-height: none; border-top: 0; border-left: 1px solid #1d3138; box-shadow: none; }
+  .tech-r3 .tp-foot-price, .tech-modal.tech-r3 .tp-buy { grid-column: 1 / -1; }
+}

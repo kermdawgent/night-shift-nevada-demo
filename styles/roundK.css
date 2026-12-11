@@ -1,0 +1,51 @@
+.civ-payoff { display: inline-flex; align-items: center; gap: 8px; }
+.btn-payoff {
+  font: 10px/1 ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: 0.06em;
+  padding: 4px 8px;
+  color: #fbbf24;
+  background: #0a120d;
+  border: 1px solid #fbbf24;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.btn-payoff:hover { color: #ffd45e; border-color: #ffd45e; background: #14210f; }
+.btn-payoff[hidden] { display: none; }
+.civ-payoff-status {
+  font: 10px/1 ui-monospace, Menlo, Consolas, monospace;
+  color: #7f9a86;
+  letter-spacing: 0.05em;
+}
+.is-urgent .civ-payoff-status { color: #ff3b30; animation: payoffBlink 1s steps(2, start) infinite; }
+@keyframes payoffBlink { 50% { opacity: 0.25; } }
+.civ-card.is-viral { border-left: 3px solid #ff3b30; }
+
+.batt-readout { margin-left: 6px; min-width: 52px; display: inline-block; text-align: right; }
+.bank-line { text-align: center; font-size: 10px; letter-spacing: 0.12em; color: #9fe8c8; opacity: 0.85; margin-top: 2px; }
+.ow-bank { margin: 8px 0; font-size: 12px; letter-spacing: 0.1em; color: #34d399; border: 1px solid rgba(52,211,153,0.35); padding: 6px 8px; }
+.btn-buy-supply { margin-left: 8px; font-size: 10px; padding: 2px 6px; border-color: #fbbf24; color: #fbbf24; }
+.btn-buy-supply:disabled { opacity: 0.4; }
+.breakdown-list { overflow-y: visible !important; max-height: none !important; gap: 1px !important; }
+.breakdown-row { padding-top: 2px !important; padding-bottom: 2px !important; font-size: 11px; line-height: 1.25; }
+
+.intel-card { position: relative; margin: 6px 0; padding: 8px 10px 9px; border: 1px dashed #fbbf24; background: linear-gradient(180deg, rgba(251,191,36,0.10), rgba(20,184,166,0.06)); font-family: "IBM Plex Mono", monospace; color: #e7f6ef; }
+.intel-head { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: 0.14em; color: #1a1408; background: repeating-linear-gradient(135deg, #fbbf24 0 8px, #f59e0b 8px 16px); padding: 2px 6px; margin: -8px -10px 6px; font-weight: 700; }
+.intel-title { font-size: 12px; font-weight: 700; color: #5eead4; letter-spacing: 0.06em; margin-bottom: 3px; }
+.intel-text { font-size: 11px; line-height: 1.35; color: #d7efe6; }
+.intel-bonus { margin-top: 4px; font-size: 10px; color: #fbbf24; }
+.intel-digest { margin-top: 8px; border-top: 1px dashed rgba(251,191,36,0.5); padding-top: 6px; font-family: "IBM Plex Mono", monospace; font-size: 10px; color: #fbbf24; }
+.intel-digest-row { color: #d7efe6; padding: 1px 0; }
+.batt-readout { margin-right: 14px; }
+.legend { flex-direction: column; align-items: flex-start; gap: 2px; }
+.legend .hint { max-width: min(40vw, 560px); white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; text-wrap: balance; }
+@media (min-width: 1600px) {
+  .deck { padding-bottom: 32px; }
+  .legend { bottom: 4px; z-index: 21; flex-direction: row; align-items: center; gap: 16px; max-width: calc(100vw - 24px); }
+  .legend .tiers { flex: 0 0 auto; }
+  .legend .hint { flex: 0 1 auto; min-width: 0; max-width: none; white-space: normal; text-wrap: balance; }
+}
+.intel-strip { display: flex; flex-direction: column; gap: 4px; margin-bottom: 4px; }
+.intel-strip:empty { display: none; }
+/* Payoff button must be reachable on the compact toast cards the player actually sees */
+.toast .civ-card.is-compact .civ-foot { display: flex; justify-content: flex-end; padding-top: 4px; }
+.toast .civ-card.is-compact .civ-foot > :not(.civ-payoff) { display: none; }

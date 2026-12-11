@@ -1,0 +1,276 @@
+
+/* PAUSE button: fixed on <body> (outside the deck's z 20 stacking context). pauseMenu.js sets top / right
+   (right edge of the map, between the top HUD stack and the deck). Mid-shift only. */
+.pause-btn {
+  position: fixed;
+  top: 50%;
+  right: 8px;
+  z-index: 48;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 6px 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ph);
+  background: rgba(4, 10, 12, 0.88);
+  border: 1px solid var(--ph);
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.18);
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.pause-btn:hover { color: #0B0F12; background: var(--ph); }
+.pause-btn:focus-visible { outline: 1px solid var(--accent-cyan); outline-offset: 2px; }
+.pause-btn .pause-glyph { font-size: 10px; letter-spacing: 0; }
+.pause-btn[hidden],
+body:not(.is-live) .pause-btn,
+body.is-user-paused .pause-btn { display: none !important; }
+
+/* Input shield: dims the night and swallows every tap / click / wheel / drag outside the panel.
+   Tapping it does NOT resume. */
+.pause-shield {
+  position: fixed;
+  inset: 0;
+  z-index: 46;
+  background: rgba(2, 6, 8, 0.55);
+  pointer-events: auto;
+  touch-action: none;
+}
+.pause-shield[hidden] { display: none !important; }
+
+.pause-menu {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 47;
+  width: min(520px, calc(100vw - 16px));
+  max-height: calc(100vh - 16px);
+  max-height: calc(100dvh - 16px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 10px 12px;
+  background: rgba(4, 10, 12, 0.95);
+  border: 1px solid var(--ph);
+  border-left-width: 3px;
+  box-shadow: 0 0 18px rgba(52, 211, 153, 0.25);
+  color: var(--ink-bright);
+  font-family: var(--mono);
+  pointer-events: auto;
+}
+.pause-menu[hidden] { display: none !important; }
+.pause-menu > * { flex-shrink: 0; }
+.pm-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.pm-title { margin: 0; font-size: 18px; letter-spacing: 0.24em; color: var(--ph); }
+.pm-sub { margin: 2px 0 0; font-size: 11px; letter-spacing: 0.08em; color: rgba(226, 232, 240, 0.65); }
+.pm-close { min-width: 36px; min-height: 36px; padding: 0 8px; font-size: 14px; line-height: 1; }
+.pause-menu > .pm-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding: 6px 4px 6px 0;
+  border-top: 1px solid var(--ph-line);
+  border-bottom: 1px solid var(--ph-line);
+}
+.pm-list:focus-visible { outline: 1px solid var(--accent-cyan); outline-offset: -1px; }
+.pm-kicker { font-size: 9px; letter-spacing: 0.2em; color: rgba(226, 232, 240, 0.5); margin: 2px 0 4px; }
+.pm-group { margin: 8px 0 4px; font-size: 11px; letter-spacing: 0.16em; color: var(--ph); font-weight: 700; }
+.pm-rows { margin: 0; }
+.pm-row {
+  display: grid;
+  grid-template-columns: minmax(96px, 38%) minmax(0, 1fr);
+  gap: 10px;
+  padding: 3px 0;
+  border-bottom: 1px dashed rgba(52, 211, 153, 0.12);
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+.pm-row:last-child { border-bottom: 0; }
+.pm-key { margin: 0; color: var(--ph); font-weight: 700; overflow-wrap: anywhere; }
+.pm-what { margin: 0; color: var(--ink-bright); overflow-wrap: break-word; }
+.pause-menu > .pm-more { position: relative; height: 0; overflow: visible; pointer-events: none; }
+.pm-more[hidden] { display: none !important; }
+.pm-more-cue {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 22px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0 6px 3px 0;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  color: var(--ph);
+  background: linear-gradient(to bottom, rgba(4, 10, 12, 0), rgba(4, 10, 12, 0.95));
+  pointer-events: none;
+}
+.pm-actions { display: flex; justify-content: center; margin-top: 10px; }
+.pm-resume { min-height: 44px; min-width: 60%; font-size: 14px; letter-spacing: 0.2em; font-weight: 700; }
+
+/* Live tip always above the pause menu. */
+body.is-user-paused .tip-ring { z-index: 48; }
+body.is-user-paused .tip-card { z-index: 49; }
+
+/* Phones (portrait and landscape): tighter type, touch targets kept. */
+@media (max-width: 599px), (min-width: 600px) and (max-height: 450px) {
+  .pause-btn { font-size: 10px; padding: 6px 8px; letter-spacing: 0.08em; }
+  .pause-menu { padding: 8px 10px; }
+  .pm-title { font-size: 15px; }
+  .pm-sub { font-size: 10px; }
+  .pm-row { font-size: 10.5px; gap: 8px; grid-template-columns: minmax(84px, 36%) minmax(0, 1fr); }
+  .pm-actions { margin-top: 8px; }
+  .pm-resume { min-height: 40px; }
+}
+
+
+/* In-shift gallery (desktop / tablet only: portrait phones and landscape phones keep it hidden, roundN.css).
+   One row of 80 px thumbs (was 40 px, wrapping), newest first; past ~2 thumbs the row scrolls sideways,
+   so the right column grows by one 80 px row at most (two 40 px rows before). The PAUSE button measures
+   .hud-tr .gallery (pauseMenu.js), and the banner / toasts follow it in the .hud-right flow. */
+.hud-tr .gallery { max-width: 100%; }
+.hud-tr .thumbs {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(52, 211, 153, 0.5) transparent;
+}
+.hud-tr .thumbs::-webkit-scrollbar { display: block; height: 4px; }
+.hud-tr .thumbs::-webkit-scrollbar-thumb { background: rgba(52, 211, 153, 0.5); }
+.hud-tr .thumbs > .thumb { width: auto; height: 80px; max-height: none; flex: 0 0 auto; }
+.hud-tr .thumbs > .thumb img { height: 80px; width: auto; max-width: 160px; object-fit: cover; }
+.hud-tr .thumbs > .thumb.is-pending,
+.hud-tr .thumbs > .thumb.is-noimg { width: 142px; background: #05070a; }
+@media (max-height: 700px) {
+  .hud-tr .thumbs > .thumb, .hud-tr .thumbs > .thumb img { height: 60px; }
+  .hud-tr .thumbs > .thumb img { max-width: 120px; }
+  .hud-tr .thumbs > .thumb.is-pending,
+  .hud-tr .thumbs > .thumb.is-noimg { width: 107px; }
+}
+.thumb-save {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 3px;
+  box-sizing: border-box;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--ph);
+  background: rgba(4, 10, 12, 0.82);
+  border: 1px solid var(--ph-line);
+  cursor: pointer;
+}
+.thumb-save:hover { color: #0B0F12; background: var(--ph); }
+@media (hover: hover) {
+  .thumb .thumb-save { opacity: 0; transition: opacity 0.15s ease; }
+  .thumb:hover .thumb-save, .thumb .thumb-save:focus-visible { opacity: 1; }
+}
+
+/* After-action reel: the still is shown whole (contain, never cropped: the reticle and the bottom telemetry
+   stay in frame) and as large as the layout allows. Caption row = class + pay + SAVE. */
+#debriefModal .reel-frame:not(.is-intel) img {
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: #05070a;
+  cursor: zoom-in;
+}
+#debriefModal .reel-frame figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.reel-save {
+  display: inline-flex;
+  align-items: center;
+  min-height: 20px;
+  padding: 1px 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  color: var(--ph);
+  border: 1px solid var(--ph);
+  background: rgba(4, 10, 12, 0.85);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.reel-save:hover { color: #0B0F12; background: var(--ph); }
+.reel-save.is-pending, .thumb-save.is-pending { opacity: 0.4; cursor: progress; }
+.reel-save[hidden], .thumb-save[hidden] { display: none !important; }
+
+/* Desktop: the debrief's 88 px bottom inset was room for the deck, which is hidden during the debrief; it
+   now goes to the reel. The reel fills the montage column's height (flex chain, no fixed vh): the still
+   takes whatever is left after the caption, the montage card and the income band above. */
+@media (min-width: 900px) and (min-height: 601px) {
+  #debriefModal.is-open { bottom: 24px; }
+  #debriefModal .capture-reel { align-items: stretch; }
+  #debriefModal .reel-arrow { align-self: center; }
+  #debriefModal .reel-window { display: flex; flex-direction: column; }
+  #debriefModal .reel-track { flex: 1 1 auto; min-height: 0; padding: 4px 8px; align-items: stretch; }
+  #debriefModal .reel-frame:not(.is-intel).is-active { min-height: 0; }
+  #debriefModal .reel-frame:not(.is-intel) img {
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+    margin: 0;
+  }
+  #debriefModal .reel-frame.is-intel.is-active { align-self: center; } /* intel card keeps its own height, centred as before */
+}
+
+/* Phones / short screens: the whole debrief scrolls (roundN.css), so the still is sized by its own aspect:
+   full reel width for a landscape frame, up to ~64 % of the screen height (and clear of the sticky footer)
+   for a portrait one. Was a 16:9 crop capped at min(22vh, 180px). */
+@media (max-width: 899px), (max-height: 600px) {
+  #debriefModal .reel-frame:not(.is-intel) img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: min(64vh, calc(100vh - 150px), 560px);
+    margin: 0 auto;
+    align-self: center;
+  }
+}
+
+/* Enlarged capture: the still lightbox lifted above the debrief (z 40) while it shows a reel capture
+   (montage.js adds .is-capture; hud.js closeStill / openStill remove it). CIVNET stills are unchanged. */
+.still-lightbox.is-capture { z-index: 55; padding: 12px; }
+.still-lightbox.is-capture img {
+  max-width: 96%;
+  max-height: 92%;
+  object-fit: contain;
+  filter: none;
+}
+body.is-capture-view .ops-shell .viewport { z-index: 70 !important; }
+body.is-capture-view .hud-right,
+body.is-capture-view .hud-hero { visibility: hidden !important; pointer-events: none !important; }
+
+#debriefModal.is-finale #debriefSummary { display: none; }
